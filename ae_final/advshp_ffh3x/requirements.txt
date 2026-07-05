@@ -1,0 +1,5 @@
+# Deps for the v33_search agent server. Pure rule logic + escape search —
+# numpy only at compute time; fastapi/uvicorn for the /ae server.
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+numpy>=1.23

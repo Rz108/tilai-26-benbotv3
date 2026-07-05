@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+bm25s
+PyStemmer
+numpy

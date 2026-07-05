@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+ctranslate2
+faster-whisper
+tokenizers
+numpy

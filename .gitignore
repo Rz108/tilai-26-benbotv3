@@ -1,0 +1,20 @@
+# Model weights — too large for a plain git repo, not included here.
+# See the root README for how to obtain/retrain them.
+asr_final/model_v2_turbo_ct2_step2500/model.bin
+cv_final/src/models/*.pt
+cv_final/src/models/*.onnx
+cv_final/src/models/*.engine
+
+# Match replay logs — large, regenerable by running local matches.
+# (replay_seed67.gif is a small demo clip and is kept)
+surprise/replays/*.jsonl
+
+# Python / notebook junk
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Untitled.ipynb
+
+# OS / editor
+.DS_Store
+Thumbs.db

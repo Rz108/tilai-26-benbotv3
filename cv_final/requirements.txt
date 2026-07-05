@@ -1,0 +1,26 @@
+# Dependencies for the CV container.
+# Base image (nvcr.io/nvidia/pytorch:25.11-py3) already ships torch,
+# torchvision, numpy, CUDA libs, and TensorRT — do NOT pin those here.
+#
+# Versions below are the exact set validated end-to-end on the WBF + SAHI
+# ensemble (tilenv, ultralytics 8.4.50). The old sahi==0.11.19 pin failed to
+# resolve against the NGC base's newer numpy/opencv, which aborted the whole
+# `pip install -r requirements.txt` and is why `ensemble_boxes` was missing.
+
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+
+# Detection + ensemble
+ultralytics>=8.3.0,<9.0.0
+ensemble-boxes==1.0.9
+sahi>=0.11.31,<0.12.0          # 0.11.36 validated; >=0.11.31 resolves cleanly
+                                # transitive: shapely, pybboxes, fire, terminaltables
+                                # (pip pulls these automatically — no pin needed)
+
+# Image processing
+# Do NOT pin opencv here. Both ultralytics and sahi depend on opencv-python;
+# adding opencv-python-headless alongside installs a second cv2 into the same
+# namespace and breaks imports non-deterministically. opencv-python needs
+# libGL + glib at runtime; the NGC PyTorch base does NOT ship them, so the
+# Dockerfile apt-installs libgl1 + libglib2.0-0 (see Dockerfile comment).
+Pillow>=10.0.0
